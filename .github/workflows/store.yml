@@ -31,7 +31,10 @@ jobs:
     steps:
       # The listings and the script come from the ref this runs on: the tag
       # when CI calls it, main when started by hand.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+      # Here too, because a run started by hand skips CI's actions-lock job.
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1
       - name: Download the Store package from the GitHub Release
         shell: bash
         env:
