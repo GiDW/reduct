@@ -15,8 +15,8 @@ authors = ["Gilles De Waele"]
 repository = "https://github.com/GiDW/reduct"
 
 [workspace.dependencies]
-windows = "=0.62.2"
-windows-core = "=0.62.2"
+windows = "=0.101.0"
+windows-core = "=0.101.0"
 mozjpeg = "=0.10.13"
 rayon = "=1.12.0"
 embed-resource = "=3.0.12"
