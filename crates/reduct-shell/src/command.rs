@@ -19,7 +19,7 @@ use windows::Win32::UI::Shell::{
     FOLDERID_LocalAppData, IEnumExplorerCommand, IExplorerCommand, IExplorerCommand_Impl, IShellItem, IShellItemArray,
     SHGetKnownFolderPath, SHStrDupW, ECF_DEFAULT, ECS_ENABLED, ECS_HIDDEN, KF_FLAG_DEFAULT, SIGDN_FILESYSPATH,
 };
-use windows_core::{implement, Error, Ref, Result, BOOL, GUID, HRESULT, PCWSTR, PWSTR};
+use windows_core::{implement, Error, Ref, Result, BOOL, GUID, PCWSTR, PWSTR, WIN32_ERROR};
 
 use crate::{guard, CLSID_OPTIMISE};
 
@@ -241,7 +241,7 @@ fn wide(s: &OsStr) -> Vec<u16> {
 
 fn io_error(e: io::Error) -> Error {
     match e.raw_os_error() {
-        Some(code) => HRESULT::from_win32(code as u32).into(),
+        Some(code) => WIN32_ERROR(code as u32).into(),
         None => E_FAIL.into(),
     }
 }
