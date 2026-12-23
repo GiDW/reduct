@@ -23,6 +23,7 @@ updates:
       - dependency-name: windows-core
         versions: [">=0.100"]
 
+  # Also updates the entries in .github/workflows/actions.lock.
   - package-ecosystem: github-actions
     directory: /
     schedule:
