@@ -23,7 +23,7 @@ Instead:
 
 ## GitHub Actions versions
 
-Actions are referenced by full version tag (`uses: owner/repo@vX.Y.Z`), and [.github/workflows/actions.lock](.github/workflows/actions.lock) pins each one to a commit SHA. Never edit the lockfile by hand: after adding a workflow or changing a `uses:`, run `gh actions-lock` (`gh extension install github/gh-actions-lock`) and commit the result. This works on any platform. Dependabot updates both together. The x64 `build` job in `ci.yml` and the job in `store.yml` verify the lockfile before anything is packaged, released or submitted (locally: `gh actions-lock --verify`).
+Actions are referenced by full version tag (`uses: owner/repo@vX.Y.Z`), and [.github/workflows/actions.lock](.github/workflows/actions.lock) pins each one to a commit SHA. Never edit the lockfile by hand: after adding a workflow or changing a `uses:`, run `gh actions-lock` (`gh extension install github/gh-actions-lock`) and commit the result. This works on any platform. Dependabot updates both together. The `actions-lock` job in `ci.yml` and a step in `store.yml` verify the lockfile before anything is built or submitted (locally: `gh actions-lock --verify`).
 
 The exception is `dtolnay/rust-toolchain@master`, which has no full version tags. Don't use its `@stable` branch: it is force-pushed for every Rust release, which breaks the lock. The `toolchain: stable` input still installs the latest stable Rust. Dependabot doesn't advance branches, so update this one with `gh actions-lock --relock`.
 
