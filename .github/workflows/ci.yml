@@ -386,7 +386,7 @@ jobs:
           echo "package=$version.0" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v8.0.2
         with: { name: reduct-store, path: store }
-      - uses: softprops/action-gh-release@v3.0.4
+      - uses: softprops/action-gh-release@v3.1.0
         with:
           files: store/Reduct_${{ steps.version.outputs.package }}.msixupload
           fail_on_unmatched_files: true
