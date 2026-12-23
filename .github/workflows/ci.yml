@@ -10,17 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  actions-lock:
-    # Fails if actions.lock is out of date or a pin doesn't verify upstream,
-    # which stops every other job. Fix with `gh actions-lock`.
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - name: Verify actions.lock
-        uses: github/gh-actions-lock@verify/v0.5.1
-
   build:
-    needs: actions-lock
     strategy:
       fail-fast: false
       matrix:
@@ -30,6 +20,12 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7.0.1
+      # Fails if actions.lock is out of date or a pin doesn't verify upstream,
+      # which stops the jobs that need this one. Fix with `gh actions-lock`.
+      # The result is the same on both architectures: check it once.
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1
+        if: matrix.arch == 'x64'
       # Not @stable: that branch is force-pushed for every Rust release, which
       # would break its actions.lock entry.
       - uses: dtolnay/rust-toolchain@master
@@ -214,7 +210,6 @@ jobs:
     # Checks store/*.md (field limits, screenshots, the "What's new" version)
     # the way the `store` job reads them, so a broken listing shows up before
     # a release rather than at submission time.
-    needs: actions-lock
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
